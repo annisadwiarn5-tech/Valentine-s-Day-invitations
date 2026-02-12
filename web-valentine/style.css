@@ -1,0 +1,78 @@
+body {
+    background-color: #ffcad4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #d63384;
+    overflow: hidden; /* Mencegah scroll saat tombol lari */
+}
+
+.container {
+    text-align: center;
+}
+
+.heart {
+    background-color: #ff4d6d;
+    display: inline-block;
+    height: 50px;
+    margin-bottom: 30px;
+    position: relative;
+    transform: rotate(-45deg);
+    width: 50px;
+    animation: beat .25s infinite alternate;
+}
+
+.heart:before, .heart:after {
+    content: "";
+    background-color: #ff4d6d;
+    border-radius: 50%;
+    height: 50px;
+    position: absolute;
+    width: 50px;
+}
+
+.heart:before { top: -25px; left: 0; }
+.heart:after { left: 25px; top: 0; }
+
+@keyframes beat {
+    to { transform: scale(1.1) rotate(-45deg); }
+}
+
+h1 { font-size: 2.5rem; }
+
+button {
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 10px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.yes-button {
+    background-color: #ff4d6d;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+.no-button {
+    background-color: white;
+    color: #ff4d6d;
+    z-index: 999;
+}
+
+.audio-container {
+    margin-top: 30px; 
+    display: flex;
+    justify-content: center;
+}
+
+audio {
+    height: 35px; 
+    opacity: 0.8; 
+}
